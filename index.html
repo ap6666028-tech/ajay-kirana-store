@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>अजय किराना स्टोर</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7f5;color:#222}
+header{background:#087b42;color:white;text-align:center;padding:22px 12px}
+header h1{margin:0;font-size:27px}
+header p{margin:8px 0 0}
+.hero{text-align:center;padding:22px 12px;background:#e1f5e9}
+.hero h2{color:#087b42}
+.container{padding:15px;max-width:800px;margin:auto}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.product{background:white;padding:15px;border-radius:12px;text-align:center;box-shadow:0 2px 6px #ddd}
+.product h3{margin:8px 0}
+.price{color:#087b42;font-weight:bold}
+button{background:#087b42;color:white;border:0;padding:10px 15px;border-radius:7px;cursor:pointer}
+.cart{background:white;padding:16px;margin-top:20px;border-radius:12px}
+.cart p{border-bottom:1px solid #ddd;padding-bottom:8px}
+.order{width:100%;margin-top:12px;font-size:16px}
+footer{text-align:center;background:#087b42;color:white;padding:18px;margin-top:25px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>अजय किराना स्टोर</h1>
+<p>आपकी अपनी किराना दुकान</p>
+<p>गोसालपुर, जबलपुर</p>
+</header>
+
+<section class="hero">
+<h2>घर बैठे किराना सामान मंगवाएँ!</h2>
+<p>ऑनलाइन ऑर्डर करें और घर पर सामान पाएँ।</p>
+</section>
+
+<div class="container">
+<h2>हमारे सामान</h2>
+<div class="products" id="products"></div>
+
+<div class="cart">
+<h2>आपका कार्ट</h2>
+<div id="cart">अभी कोई सामान नहीं जोड़ा गया।</div>
+<h3 id="total">कुल: ₹0</h3>
+<button class="order" onclick="sendOrder()">WhatsApp पर ऑर्डर करें</button>
+</div>
+</div>
+
+<footer>
+<p>अजय किराना स्टोर</p>
+<p>धन्यवाद! फिर आइए।</p>
+</footer>
+
+<script>
+const items=[
+{name:"चावल",price:60},
+{name:"आटा",price:40},
+{name:"चीनी",price:45},
+{name:"दाल",price:100},
+{name:"तेल",price:150},
+{name:"नमक",price:20},
+{name:"बिस्कुट",price:10},
+{name:"चाय पत्ती",price:50}
+];
+
+let cart=[];
+
+function showProducts(){
+document.getElementById("products").innerHTML=items.map((p,i)=>`
+<div class="product">
+<h3>${p.name}</h3>
+<p class="price">₹${p.price}</p>
+<button onclick="addItem(${i})">कार्ट में जोड़ें</button>
+</div>`).join("");
+}
+
+function addItem(i){
+cart.push(items[i]);
+showCart();
+}
+
+function showCart(){
+let box=document.getElementById("cart");
+if(cart.length===0){
+box.innerHTML="अभी कोई सामान नहीं जोड़ा गया।";
+}else{
+box.innerHTML=cart.map((p,i)=>`
+<p>${p.name} - ₹${p.price}
+<button onclick="removeItem(${i})">हटाएँ</button></p>
+`).join("");
+}
+document.getElementById("total").innerText=
+"कुल: ₹"+cart.reduce((s,p)=>s+p.price,0);
+}
+
+function removeItem(i){
+cart.splice(i,1);
+showCart();
+}
+
+function sendOrder(){
+if(cart.length===0){
+alert("पहले सामान चुनिए।");
+return;
+}
+let total=cart.reduce((s,p)=>s+p.price,0);
+let message="नमस्ते अजय किराना स्टोर,%0Aमुझे ये सामान चाहिए:%0A"+
+cart.map(p=>p.name+" - ₹"+p.price).join("%0A")+
+"%0Aकुल: ₹"+total+
+"%0Aकृपया मेरा ऑर्डर स्वीकार करें।";
+window.open("https://wa.me/919770225004?text="+message,"_blank");
+}
+
+showProducts();
+</script>
+</body>
+</html>
